@@ -1,0 +1,157 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class TaskManager {
+
+    private static List<Task> taskList = new ArrayList<>();
+    private static Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args){
+
+        System.out.println("タスク管理システム");
+
+        while(true){
+
+            displayMenu();
+
+            if(scanner.hasNextInt()){
+
+                int choice = scanner.nextInt();
+                scanner.nextLine();
+
+                switch(choice){
+
+                    case 1:
+                    addTask();
+                    break;
+
+                    case 2:
+                    viewTasks();
+                    break;
+
+                    case 3:
+                    completeTask();
+                    break;
+
+                    case 0:
+                    System.out.println("システムを終了します。");
+                    return;
+
+                    default:
+                    System.out.println("無効な選択です。0~3の番号を入力してください。");
+                    scanner.nextLine();
+
+                }
+
+            }
+        }
+
+    }
+
+    public static void displayMenu(){
+
+        System.out.println("\n------ メニュー ------");
+        System.out.println("1: タスクの追加");
+        System.out.println("2: 全タスクの表示");
+        System.out.println("3: タスクの完了");
+        System.out.println("0: 終了");
+        System.out.println("選択してください: ");
+
+    }
+
+    public static void addTask(){
+
+        System.out.print("タスクを入力してください:");
+
+        String taskName = scanner.nextLine();
+
+        Task newTask = new Task(taskName);
+        taskList.add(newTask);
+
+        System.out.println("タスクを追加しました。");
+
+    }
+
+    public static void viewTasks(){
+
+        if(taskList.isEmpty()){
+
+            System.out.println("タスクが追加されてません。");
+
+            return;
+
+        }
+
+        System.out.println("\n------ タスク一覧 ------");
+
+        for(int i = 0; i < taskList.size(); i++){
+
+            Task task = taskList.get(i);
+            int taskNumber = i + 1;
+
+            System.out.println(taskNumber + ". " + task.toString());
+
+        }    
+        
+    }
+
+    public static void completeTask(){
+
+        if(taskList.isEmpty()){
+
+            System.out.println("タスクが追加されてません。");
+
+            return;
+
+        }
+
+        System.out.println("\n------ 完了処理 ------");
+
+        for(int i = 0; i < taskList.size(); i++){
+
+            Task task = taskList.get(i);
+            int taskNumber = i + 1;
+
+            System.out.println(taskNumber + ". " + task.toString());
+
+        }
+
+        System.out.print("完了したタスクの番号を入力してください:");
+        
+        if(scanner.hasNextInt()){
+
+            int completedTaskNumber = scanner.nextInt();
+            scanner.nextLine();
+
+            int taskIndex = completedTaskNumber - 1;
+
+            if(taskIndex >= 0 && taskIndex < taskList.size()){
+
+                Task taskToComplete = taskList.get(taskIndex);
+
+                if(taskToComplete.isCompleted()){
+
+                    System.out.println("タスク " + completedTaskNumber + " はすでに完了済みです。");
+
+                }else{
+
+                    taskToComplete.markAsCompleted();
+                    System.out.println("タスク " + completedTaskNumber + " を [完了] にしました。");
+
+                }
+            }else{
+
+                System.out.println("【エラー】無効な番号が入力されました。");
+
+            }
+
+        }else{
+            
+            System.out.println("【エラー】数字を入力してください。");
+            scanner.nextLine();
+
+        }
+
+    }
+}
